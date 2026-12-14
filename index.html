@@ -914,7 +914,7 @@ const medEnd=x=>x&&x.qtd>0&&x.dose>0&&x.comp?addD(x.comp,Math.floor(x.qtd/x.dose
 function medRemind(x){const e=medEnd(x);if(!e||!ggOk())return;const d=dd(TD,e)>3?addD(e,-3):TD;
  const go=async()=>{try{if(x.gid)await gapi(CAL+'/'+encodeURIComponent(x.gid),{method:'DELETE'}).catch(()=>{});const r=await gapi(CAL,{method:'POST',body:JSON.stringify({summary:'Comprar '+x.n+' (acaba '+fd(e)+')',start:{date:d},end:{date:addD(d,1)},reminders:{useDefault:false,overrides:[{method:'popup',minutes:600}]}})});x.gid=r.id;save()}catch(er){}};go()}
 /* Google Agenda e Gmail direto no navegador (login do Google) */
-const GCID_DEF='';
+const GCID_DEF='567707753312-48og0di0tdua7k54de8ee4ppm49vglpo.apps.googleusercontent.com';
 const CAL='https://www.googleapis.com/calendar/v3/calendars/primary/events';
 const GSCOPE='https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.readonly';
 const GG={tok:null,exp:0,msg:'',mail:[],at:0,busy:false,range:null};
